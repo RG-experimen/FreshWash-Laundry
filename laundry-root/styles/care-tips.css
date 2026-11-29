@@ -16,11 +16,57 @@
     color: #24466D;
 }
 
+/* Navbar khusus Care Tips */
+header {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #007BFF;
+}
+
+header .nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+header .nav-links a {
+    font-weight: bold;
+    color: #555555;
+    transition: color 0.3s ease;
+}
+
+header .nav-links a:hover,
+header .nav-links a.active {
+    color: #007BFF;
+}
+
+header .nav-links a.active {
+    border-bottom: 3px solid #FFC107;
+    padding-bottom: 5px;
+}
+
 /* Tips Section */
 .tips-section {
     padding: 60px 8%;
 }
-
 
 .tips-section h2 {
     text-align: center;
@@ -95,10 +141,20 @@
     line-height: 1.7;
 }
 
-/* Footer */
-footer {
-    background-color: #003F80;
-    color: white;
-    text-align: center;
-    padding: 20px;
+/* Responsive Design */
+@media (max-width: 768px) {
+    header .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .tips-container {
+        grid-template-columns: 1fr;
+    }
 }
